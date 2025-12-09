@@ -1,0 +1,37 @@
+import socket
+import json
+
+def atm():
+    # Establish connection to the server
+    server_address = ('localhost', 55555)
+    client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    client.connect(server_address)
+
+    # Take user input for ID, password, and withdrawal amount
+    user_id = input("Enter your ID: ")
+    user_password = input("Enter your password: ")
+    withdrawal_amount = int(input("Enter withdrawal amount: "))
+
+    # Construct withdrawal request
+    withdrawal_request = {
+        'id': user_id,
+        'password': user_password,
+        'amount': withdrawal_amount
+    }
+
+    # Send withdrawal request to the server
+    client.send(json.dumps(withdrawal_request).encode('utf-8'))
+
+    # Receive server acknowledgment
+    acknowledgment = client.recv(1024).decode('utf-8')
+    print(f"Server Acknowledgment: {acknowledgment}")
+
+    # Receive server response
+    response = client.recv(1024).decode('utf-8')
+    print(f"Server Response: {response}")
+
+    # Close the connection
+    client.close()
+
+if __name__ == "__main__":
+    atm()

@@ -1,0 +1,5 @@
+Name                Value                   Type    TTL
+cse.du.ac.bd.       ns1.cse.du.ac.bd.       NS      86400
+cse.du.ac.bd.       ns2.cse.du.ac.bd.       NS      86400
+www.cse.du.ac.bd.   cse.du.ac.bd.           CNAME   86400
+mx.cse.du.ac.bd.    mail.cse.du.ac.bd.      MX      86400
